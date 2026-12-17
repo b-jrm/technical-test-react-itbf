@@ -496,7 +496,7 @@ export default function Hoteles() {
 
                   <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                      <div>
+                      <div className='w-full'>
                         <p className='font-thin text-md'>Razon social</p>
                         <input
                           name="razon_social"
@@ -508,7 +508,7 @@ export default function Hoteles() {
                         />
                       </div>
 
-                      <div>
+                      <div className='w-full'>
                         <p className='font-thin text-md'>Dirección Fiscal</p>
                         <input
                             name="direccion_fiscal"
@@ -520,7 +520,7 @@ export default function Hoteles() {
                         />
                       </div>
 
-                      <div>
+                      <div className='w-full'>
                         <p className='font-thin text-md'>Teléfono</p>
                         <input
                             name="telefono"
@@ -531,7 +531,7 @@ export default function Hoteles() {
                         />
                       </div>
 
-                      <div>
+                      <div className='w-full'>
                         <p className='font-thin text-md'>Correo electrónico</p>
                         <input
                             type="email"
@@ -543,7 +543,7 @@ export default function Hoteles() {
                         />
                       </div>
 
-                      <div>
+                      <div className='w-full'>
                         <p className='font-thin text-md'>Capacidad máxima de habitaciones</p>
                         <input
                             name="capacidad_maxima"
@@ -556,7 +556,7 @@ export default function Hoteles() {
                         />
                       </div>
 
-                      <div>
+                      <div className='w-full'>
                         <p className='font-thin text-md'>Pais</p>
                         <select
                           name="pais_id"
@@ -577,7 +577,7 @@ export default function Hoteles() {
                         </select>
                       </div>
 
-                      <div>
+                      <div className='w-full'>
                         <p className='font-thin text-md'>Ciudad</p>
                         <select
                           name="ciudad_id"
@@ -607,7 +607,7 @@ export default function Hoteles() {
                         <>
                           <p className='md:col-span-2 my-3 border-b border-gray-300 font-bold'>Datos Tributarios (Opcional)</p>
                           
-                          <div>
+                          <div className='w-full'>
                             <p className='font-thin text-md'>Responsabilidad Fiscal</p>
                             <select
                               name="responsabilidad_fiscal_id"
@@ -624,7 +624,7 @@ export default function Hoteles() {
                             </select>
                           </div>
 
-                          <div>
+                          <div className='w-full'>
                             <p className='font-thin text-md'>Actividad Economica</p>
                             <select
                               name="ciiu_id"
@@ -641,7 +641,7 @@ export default function Hoteles() {
                             </select>
                           </div>
 
-                          <div>
+                          <div className='w-full'>
                             <p className='font-thin text-md'>Regimen Tributario</p>
                             <select
                               name="regimen_tributario_id"
@@ -658,7 +658,7 @@ export default function Hoteles() {
                             </select>
                           </div>
 
-                          <div>
+                          <div className='w-full'>
                             <p className='font-thin text-md'>Regitro Nacional de Turismo</p>
                             <input
                               name="registro_nacional_turismo"
