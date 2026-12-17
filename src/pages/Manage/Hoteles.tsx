@@ -496,88 +496,109 @@ export default function Hoteles() {
 
                   <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                      <input
+                      <div>
+                        <p className='font-thin text-md'>Razon social</p>
+                        <input
                           name="razon_social"
                           value={form.razon_social}
                           onChange={handleChange}
                           placeholder="Nombre del hotel"
                           required
                           className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                      />
+                        />
+                      </div>
 
-                      <input
-                          name="direccion_fiscal"
-                          value={form.direccion_fiscal}
+                      <div>
+                        <p className='font-thin text-md'>Dirección Fiscal</p>
+                        <input
+                            name="direccion_fiscal"
+                            value={form.direccion_fiscal}
+                            onChange={handleChange}
+                            placeholder="Dirección"
+                            required
+                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+
+                      <div>
+                        <p className='font-thin text-md'>Teléfono</p>
+                        <input
+                            name="telefono"
+                            value={form.telefono}
+                            onChange={handleChange}
+                            placeholder="Teléfono"
+                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+
+                      <div>
+                        <p className='font-thin text-md'>Correo electrónico</p>
+                        <input
+                            type="email"
+                            name="correo_electronico"
+                            value={form.correo_electronico}
+                            onChange={handleChange}
+                            placeholder="Correo electrónico"
+                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+
+                      <div>
+                        <p className='font-thin text-md'>Capacidad máxima de habitaciones</p>
+                        <input
+                            name="capacidad_maxima"
+                            type='number'
+                            pattern="[0-9]{1,3}"
+                            value={form.capacidad_maxima}
+                            onChange={handleChange}
+                            placeholder="Capacidad maxima de habitaciones"
+                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                      </div>
+
+                      <div>
+                        <p className='font-thin text-md'>Pais</p>
+                        <select
+                          name="pais_id"
+                          value={form.pais_id}
+                          onChange={handlePaisChange}
+                          disabled={loadingPaises || paises.length === 0}
+                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                        >
+                          <option value="">
+                              {loadingPaises ? 'Cargando países...' : 'Seleccione un país'}
+                          </option>
+
+                          {paises.map(pais => (
+                              <option key={pais.pais_id} value={pais.pais_id}>
+                                  {pais.nombre}
+                              </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <p className='font-thin text-md'>Ciudad</p>
+                        <select
+                          name="ciudad_id"
+                          value={form.ciudad_id}
                           onChange={handleChange}
-                          placeholder="Dirección"
-                          required
-                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                      />
+                          disabled={!form.pais_id || loadingCiudades || ciudades.length === 0}
+                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                        >
+                          <option value="">
+                              {loadingCiudades
+                                  ? 'Cargando ciudades...'
+                                  : 'Seleccione una ciudad'}
+                          </option>
 
-                      <input
-                          name="telefono"
-                          value={form.telefono}
-                          onChange={handleChange}
-                          placeholder="Teléfono"
-                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-
-                      <input
-                          type="email"
-                          name="correo_electronico"
-                          value={form.correo_electronico}
-                          onChange={handleChange}
-                          placeholder="Correo electrónico"
-                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-
-                      <input
-                          name="capacidad_maxima"
-                          type='number'
-                          pattern="[0-9]{1,3}"
-                          value={form.capacidad_maxima}
-                          onChange={handleChange}
-                          placeholder="Capacidad maxima de habitaciones"
-                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-
-                      <select
-                        name="pais_id"
-                        value={form.pais_id}
-                        onChange={handlePaisChange}
-                        disabled={loadingPaises || paises.length === 0}
-                        className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-                      >
-                        <option value="">
-                            {loadingPaises ? 'Cargando países...' : 'Seleccione un país'}
-                        </option>
-
-                        {paises.map(pais => (
-                            <option key={pais.pais_id} value={pais.pais_id}>
-                                {pais.nombre}
-                            </option>
-                        ))}
-                      </select>
-
-                      <select
-                        name="ciudad_id"
-                        value={form.ciudad_id}
-                        onChange={handleChange}
-                        disabled={!form.pais_id || loadingCiudades || ciudades.length === 0}
-                        className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-                    >
-                        <option value="">
-                            {loadingCiudades
-                                ? 'Cargando ciudades...'
-                                : 'Seleccione una ciudad'}
-                        </option>
-
-                        {ciudades.map(ciudad => (
-                            <option key={ciudad.ciudad_id} value={ciudad.ciudad_id}>
-                                {ciudad.nombre}
-                            </option>
-                        ))}
-                    </select>
+                          {ciudades.map(ciudad => (
+                              <option key={ciudad.ciudad_id} value={ciudad.ciudad_id}>
+                                  {ciudad.nombre}
+                              </option>
+                          ))}
+                        </select>
+                    </div>
 
                     { form.razon_social.length > 0 && form.correo_electronico.length > 0 
                       && form.direccion_fiscal.length > 0 && form.telefono.length > 0 
@@ -586,56 +607,67 @@ export default function Hoteles() {
                         <>
                           <p className='md:col-span-2 my-3 border-b border-gray-300 font-bold'>Datos Tributarios (Opcional)</p>
                           
-                          <select
-                            name="responsabilidad_fiscal_id"
-                            value={form.responsabilidad_fiscal_id ?? 0}
-                            onChange={handleChange}
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-                          >
-                            <option value="0">...</option>
-                            {responsabilidadesFiscales?.map(responsabilidadFiscal => (
-                                <option key={responsabilidadFiscal.id} value={responsabilidadFiscal.id}>
-                                    {responsabilidadFiscal.nombre}
-                                </option>
-                            ))}
-                          </select>
+                          <div>
+                            <p className='font-thin text-md'>Responsabilidad Fiscal</p>
+                            <select
+                              name="responsabilidad_fiscal_id"
+                              value={form.responsabilidad_fiscal_id ?? 0}
+                              onChange={handleChange}
+                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                            >
+                              <option value="0">...</option>
+                              {responsabilidadesFiscales?.map(responsabilidadFiscal => (
+                                  <option key={responsabilidadFiscal.id} value={responsabilidadFiscal.id}>
+                                      {responsabilidadFiscal.nombre}
+                                  </option>
+                              ))}
+                            </select>
+                          </div>
 
-                          <select
-                            name="ciiu_id"
-                            value={form.ciiu_id ?? 0}
-                            onChange={handleChange}
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-                          >
-                            <option value="0">...</option>
-                            {actividadesEconomicas?.map(actividadEconomica => (
-                                <option key={actividadEconomica.id} value={actividadEconomica.id}>
-                                    {actividadEconomica.nombre}
-                                </option>
-                            ))}
-                          </select>
+                          <div>
+                            <p className='font-thin text-md'>Actividad Economica</p>
+                            <select
+                              name="ciiu_id"
+                              value={form.ciiu_id ?? 0}
+                              onChange={handleChange}
+                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                            >
+                              <option value="0">...</option>
+                              {actividadesEconomicas?.map(actividadEconomica => (
+                                  <option key={actividadEconomica.id} value={actividadEconomica.id}>
+                                      {actividadEconomica.nombre}
+                                  </option>
+                              ))}
+                            </select>
+                          </div>
 
-                          <select
-                            name="regimen_tributario_id"
-                            value={form.regimen_tributario_id ?? 0}
-                            onChange={handleChange}
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
-                          >
-                            <option value="0">...</option>
-                            {regimenesTributarios?.map(regimenTributario => (
-                                <option key={regimenTributario.id} value={regimenTributario.id}>
-                                    {regimenTributario.nombre}
-                                </option>
-                            ))}
-                          </select>
+                          <div>
+                            <p className='font-thin text-md'>Regimen Tributario</p>
+                            <select
+                              name="regimen_tributario_id"
+                              value={form.regimen_tributario_id ?? 0}
+                              onChange={handleChange}
+                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                            >
+                              <option value="0">...</option>
+                              {regimenesTributarios?.map(regimenTributario => (
+                                  <option key={regimenTributario.id} value={regimenTributario.id}>
+                                      {regimenTributario.nombre}
+                                  </option>
+                              ))}
+                            </select>
+                          </div>
 
-                          <input
-                            name="registro_nacional_turismo"
-                            value={form.registro_nacional_turismo ?? ''}
-                            onChange={handleChange}
-                            placeholder="Registro nacional de Turismo"
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
-                          />
-                            
+                          <div>
+                            <p className='font-thin text-md'>Regitro Nacional de Turismo</p>
+                            <input
+                              name="registro_nacional_turismo"
+                              value={form.registro_nacional_turismo ?? ''}
+                              onChange={handleChange}
+                              placeholder="Registro nacional de Turismo"
+                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                          </div>                            
                           
                         </>
                     )}
