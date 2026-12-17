@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
 
-import hero_back from "../assets/hero.png";
+import hero_back from "../assets/hero_back.png";
 import hero_login from "../assets/hero_login.png";
 
 interface LoginData {
