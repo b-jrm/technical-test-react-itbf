@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authService } from '../services/authService';
 
+import hero_back from "../assets/hero.png";
+import hero_login from "../assets/hero_login.png";
+
 interface LoginData {
     email: string,
     password: string,
@@ -72,7 +75,7 @@ export default function Login() {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 min-h-[100%] h-screen">
 
-            <section className="p-10 none md:flex items-end bg-[url('src/assets/hero.jpe')] bg-cover bg-no-repeat">
+            <section className={`p-10 none md:flex items-end bg-[url(${hero_back}])] bg-cover bg-no-repeat`}>
                 {/* <div className='grid grid-cols-1 text-green-600 bg-black/70 p-5 rounded-md'>
                     <h1 className='font-bold text-[15px]'>Technical Test ITBF</h1>
                     <p className='flex flex-row gap-5 text-[12px]'>
@@ -100,7 +103,7 @@ export default function Login() {
 
                 <form onSubmit={handleSubmit} className="border border-gray-300 p-5 md:p-20 bg-transparent mb:bg-white rounded-md space-y-5 m-10">
 
-                    <img src="src/assets/hero_login.png" alt="Logo" className='mx-auto w-[150px]'/>
+                    <img src={hero_login} alt="Logo" className='mx-auto w-[150px]'/>
                    <h1 className='font-bold text-center'>Iniciar Sesion</h1>
 
                     <div>
