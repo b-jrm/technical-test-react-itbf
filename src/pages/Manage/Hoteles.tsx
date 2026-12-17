@@ -85,7 +85,11 @@ const initialFormHabitacion: HabitacionData = {
     cantidad: 0,
 }
 
-
+interface DataCapacidad {
+  show: boolean;
+  cantidad_maxima: number;
+  mensaje: string;
+}
 
 export default function Hoteles() {
 
@@ -323,6 +327,7 @@ export default function Hoteles() {
 
   const [modalHabitaciones, setModalHabitaciones] = useState(false);
   const [habitaciones, setHabitaciones] = useState<Habitacion[]>([]);
+  const [capacidad, setCapacidad] = useState<DataCapacidad>();
 
   const [formHabitacion, setFormHabitacion] = useState<HabitacionData>(initialFormHabitacion);
   const [tipos, setTipos] = useState<
@@ -334,15 +339,39 @@ export default function Hoteles() {
 
   // Cambiar valores del formulario de hoteles
   const handleChangeHabitacion = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormHabitacion({
-      ...formHabitacion,
-      [e.target.name]: e.target.value
-    });
 
     // console.log("handleChangeHabitacion->e.target.name", e.target.name+"-"+e.target.value);
     if(e.target.name === 'tipo_id'){
       handleAcomodacionChange(0, e);
     }
+
+    let value = e.target.value;
+    // Cantidad maxima permitida
+    if(e.target.name === 'cantidad'){
+
+      setCapacidad({ show: false, cantidad_maxima: 0, mensaje: "" });
+
+      // Validar la cantidad de habitaciones que ya existen en el hotel
+      let cantidad_habitaciones = 0;
+      habitaciones.map(hab => {
+        cantidad_habitaciones += hab.cantidad;
+      });
+      console.log("cantidad_habitaciones", cantidad_habitaciones);
+      let cantidad_maxima_total = (hotel?.capacidad_maxima?? 0) - cantidad_habitaciones;
+
+      if(cantidad_maxima_total > 0 && Number(value) > cantidad_maxima_total){
+
+        setCapacidad({ show: true, cantidad_maxima: cantidad_maxima_total, mensaje: "No se puede superar la cantidad de "+cantidad_maxima_total+" habitaciones" });
+
+        value = String(hotel?.capacidad_maxima);
+      }
+    }
+
+    setFormHabitacion({
+      ...formHabitacion,
+      [e.target.name]: value
+    });
+
     // console.log("handleAcomodacionChange:acomodaciones",acomodaciones);
     // console.log("handleAcomodacionChange:tipos",tipos);
   };
@@ -504,7 +533,7 @@ export default function Hoteles() {
                           onChange={handleChange}
                           placeholder="Nombre del hotel"
                           required
-                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                          className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
@@ -516,7 +545,7 @@ export default function Hoteles() {
                             onChange={handleChange}
                             placeholder="Dirección"
                             required
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
@@ -527,7 +556,7 @@ export default function Hoteles() {
                             value={form.telefono}
                             onChange={handleChange}
                             placeholder="Teléfono"
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
@@ -539,12 +568,12 @@ export default function Hoteles() {
                             value={form.correo_electronico}
                             onChange={handleChange}
                             placeholder="Correo electrónico"
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
                       <div className='w-full'>
-                        <p className='font-thin text-md'>Capacidad máxima de habitaciones</p>
+                        <p className='font-thin text-md'>Cantidad máxima de habitaciones</p>
                         <input
                             name="capacidad_maxima"
                             type='number'
@@ -552,7 +581,7 @@ export default function Hoteles() {
                             value={form.capacidad_maxima}
                             onChange={handleChange}
                             placeholder="Capacidad maxima de habitaciones"
-                            className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
 
@@ -563,7 +592,7 @@ export default function Hoteles() {
                           value={form.pais_id}
                           onChange={handlePaisChange}
                           disabled={loadingPaises || paises.length === 0}
-                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                          className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                         >
                           <option value="">
                               {loadingPaises ? 'Cargando países...' : 'Seleccione un país'}
@@ -584,7 +613,7 @@ export default function Hoteles() {
                           value={form.ciudad_id}
                           onChange={handleChange}
                           disabled={!form.pais_id || loadingCiudades || ciudades.length === 0}
-                          className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                          className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                         >
                           <option value="">
                               {loadingCiudades
@@ -613,7 +642,7 @@ export default function Hoteles() {
                               name="responsabilidad_fiscal_id"
                               value={form.responsabilidad_fiscal_id ?? 0}
                               onChange={handleChange}
-                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                             >
                               <option value="0">...</option>
                               {responsabilidadesFiscales?.map(responsabilidadFiscal => (
@@ -630,7 +659,7 @@ export default function Hoteles() {
                               name="ciiu_id"
                               value={form.ciiu_id ?? 0}
                               onChange={handleChange}
-                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                             >
                               <option value="0">...</option>
                               {actividadesEconomicas?.map(actividadEconomica => (
@@ -647,7 +676,7 @@ export default function Hoteles() {
                               name="regimen_tributario_id"
                               value={form.regimen_tributario_id ?? 0}
                               onChange={handleChange}
-                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
+                              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-100"
                             >
                               <option value="0">...</option>
                               {regimenesTributarios?.map(regimenTributario => (
@@ -665,7 +694,7 @@ export default function Hoteles() {
                               value={form.registro_nacional_turismo ?? ''}
                               onChange={handleChange}
                               placeholder="Registro nacional de Turismo"
-                              className="border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
+                              className="w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
                             />
                           </div>                            
                           
@@ -759,7 +788,7 @@ export default function Hoteles() {
                                           </td>
 
                                           <td className="p-3">
-                                              <span className='py-1 px-2 bg-orange-300 text-white rounded'>{hotel.capacidad_maxima} habitaciones</span>
+                                              <span className='py-1 px-2 bg-orange-300 text-white rounded'>{hotel.capacidad_maxima}&nbsp;habitaciones</span>
                                           </td>
 
                                           <td className='p-3'>
@@ -1003,6 +1032,13 @@ export default function Hoteles() {
                       </div>
 
                       {/* Pie */}
+
+                      {capacidad?.show && (
+                        <div className='bg-orange-400 font-semibold text-red'>
+                          {capacidad.mensaje}
+                        </div>
+                      )}
+
                       <div className="flex justify-end p-5 border-t">
                           <button
                               onClick={onCloseModal}
