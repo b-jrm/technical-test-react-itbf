@@ -18,10 +18,6 @@ export const authService = {
             // }
 
             console.log('login.response:', response);
-            
-            if (response.data.token) {
-                localStorage.setItem('auth_token', response.data.token);
-            }
 
             return response.data;
         }catch(error: any){

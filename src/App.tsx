@@ -12,7 +12,7 @@ export default function App() {
 
                 <Route path="/" element={<Login />} />
 
-                <Route path="/hoteles" element={<Hoteles />} />
+                <Route path="/manage" element={<Hoteles />} />
 
             </Routes>
 

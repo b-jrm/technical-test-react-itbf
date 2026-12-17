@@ -21,6 +21,9 @@ export default function Login() {
 
     const handleChange = (e: any) => {
         // console.log("handleChange.e", e);
+
+        setError('');
+
         setForm({
         ...form,
         [e.target.name]: e.target.value,
@@ -43,6 +46,10 @@ export default function Login() {
 
             console.log('Usuario autenticado:', response);
 
+            if (response.data.token) {
+                localStorage.setItem('auth_token', response.data.token);
+            }
+
             navigate('/manage');
 
         } catch (err: any) {
@@ -52,7 +59,7 @@ export default function Login() {
             } else {
                 setError(
                     err.response?.data?.message ||
-                    'No fue posible conectar con el servidor'
+                    'Credenciales incorrectas' // No fue posible conectar con el servidor'
                 );
             }
 
@@ -65,20 +72,36 @@ export default function Login() {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 min-h-[100%] h-screen">
 
-            <section className="p-10 flex flex-column justify-center bg-[url('src/assets/hero.jpe')] bg-cover bg-no-repeat md:none">
-               
+            <section className="p-10 none md:flex items-end bg-[url('src/assets/hero.jpe')] bg-cover bg-no-repeat">
+                {/* <div className='grid grid-cols-1 text-green-600 bg-black/70 p-5 rounded-md'>
+                    <h1 className='font-bold text-[15px]'>Technical Test ITBF</h1>
+                    <p className='flex flex-row gap-5 text-[12px]'>
+                        <code>Desarrollador Full-Stack</code>
+                        <code>Repository Front React: <br/><a target='_blank' href="https://github.com/b-jrm/technical-test-react-itbf">github.com/b-jrm/technical-test-react-itbf</a></code>
+                        <code>Repository Back Laravel: <br/><a target='_blank' href="https://github.com/b-jrm/technical-test-laravel-itbf">github.com/b-jrm/technical-test-laravel-itbf</a></code>
+                    </p>
+                </div> */}
             </section>
 
             
             <section className='flex justify-center items-center'>
                 
-                <form onSubmit={handleSubmit} className="relative p-10 bg-transparent mb:bg-white rounded-md space-y-5 overflow-hidden">
+                 { loading && (
+                    <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center">
+                        <div className="bg-white p-6 rounded-xl shadow-lg flex flex-col items-center gap-3">
+                            <div className="w-12 h-12 border-4 border-gray-200 border-t-blue-600 rounded-full animate-spin"></div>
 
-                    { loading && (
-                        <div className="absolute w-full h-full flex justify-between items-center text-sm bg-gray-300 bg-opacity-50">
-                            <p>Loading ...</p>
+                            <span className="text-gray-700 font-medium">
+                                Procesando...
+                            </span>
                         </div>
-                    )}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="border border-gray-300 p-5 md:p-20 bg-transparent mb:bg-white rounded-md space-y-5 m-10">
+
+                    <img src="src/assets/hero_login.png" alt="Logo" className='mx-auto w-[150px]'/>
+                   <h1 className='font-bold text-center'>Iniciar Sesion</h1>
 
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -113,7 +136,7 @@ export default function Login() {
                     </div>
 
                     { error.length > 0 && (
-                        <div className="flex justify-between items-center text-sm">
+                        <div className="flex justify-between items-center text-sm p-2 rounded text-red-700">
                             {error}
                         </div>
                     )}
