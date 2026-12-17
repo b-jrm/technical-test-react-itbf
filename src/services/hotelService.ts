@@ -50,12 +50,12 @@ export const hotelService = {
     },
 
     async update(id: number, data: HotelData) {
-        const response = await api.put(`/hoteles/${id}`, data);
+        const response = await api.put(`/hotel/${id}`, data);
         return response.data;
     },
 
     async delete(id: number) {
-        const response = await api.delete(`/hoteles/${id}`);
+        const response = await api.delete(`/hotel/${id}`);
         return response.data;
     },
 
