@@ -75,7 +75,7 @@ export default function Login() {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 min-h-[100%] h-screen">
 
-            <section className={`p-10 none md:flex`}>
+            <section className={`none md:flex`}>
                 <img src={hero_back} alt="Hero" className='mx-auto w-full h-auto min-h-screen'/>
                 {/* <div className='grid grid-cols-1 text-green-600 bg-black/70 p-5 rounded-md'>
                     <h1 className='font-bold text-[15px]'>Technical Test ITBF</h1>
