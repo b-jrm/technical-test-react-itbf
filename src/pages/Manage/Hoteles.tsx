@@ -1034,8 +1034,12 @@ export default function Hoteles() {
                       {/* Pie */}
 
                       {capacidad?.show && (
-                        <div className='bg-orange-400 font-semibold text-red'>
-                          {capacidad.mensaje}
+                        <div role="alert" aria-live="assertive" className="flex items-start gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">
+                          <span className="font-bold">!</span>
+                          <div className="text-sm">
+                            <p className="font-semibold">Cantidad máxima</p>
+                            <p>{capacidad.mensaje}</p>
+                          </div>
                         </div>
                       )}
 
